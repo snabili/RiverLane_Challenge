@@ -29,3 +29,18 @@ python validate_idle_noise.py
 It produces the plot of the simulated data along with the fit using `scipy` as:
 
 <img src="idle_noise_validation.png" alt="Idle noise validation plot" width="600" />
+
+## Part3:
+The steps to accomplish part3:
+- Brickwork circuit generator to match requested specs. Run the following to produce circuit using 4 qubits and 2 layers, the output is written in `circuit_gen.txt` file for later use.
+
+ ```
+ gen_brickwork.py -n 4 -d 2 -o circuit_gen.txt
+ ```
+ 
+- Iterative fast simulator keeping part1 noise semantics and CLI interface by adding NumPy-vectorization and phase mask while keeping Part1's noise model in batches. Circuits apply single or two-qubits gate depolarizing noise across acted qubits and single-qubit depolarizing noise across idle qubits.
+
+Run it from CLI using:
+```
+python sim_fast.py circuit.txt --shots 10000 --p-gate 0.001 --p-idle 0.0005 --p-readout 0.01 --batch-size 256 --seed 42
+```
