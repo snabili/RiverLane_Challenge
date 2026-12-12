@@ -17,3 +17,15 @@ To run automated software test for `sim.py` run the code `test_sim.py` with `pyt
 ```
 pytest test_sim.py
 ```
+
+## Part2: 
+The code `validate_idle_noise.py` validates `p_idle`(idle depolarizing noise) and `p_readout` (readout error) in sim.py by simulating X state preparation in a sequence of `m` depths with `shots=10,000` while keeping p_gate = 0.0. At each depth, it computes the empirical fraction `p_hat` of `1` outcomes and binomial standard error `sigma_p`, and compares it against the analytical survival model `0.5 + 0.5 * (1 - 2 * p_readout) * (1 - (4 / 3) * p_idle) ** m` using weighted nonlinear least squares (`scipy.optimize.curve_fit`) for both a joint two-parameter fit and a one-parameter fit with `p_readout` held fixed.
+
+To run the code:
+```
+python validate_idle_noise.py
+```
+
+It produces the plot of the simulated data along with the fit using `scipy` as:
+
+<img src="idle_noise_validation.png" alt="Idle noise validation plot" width="600" />
