@@ -37,10 +37,19 @@ The steps to accomplish part3:
  ```
  gen_brickwork.py -n 4 -d 2 -o circuit_gen.txt
  ```
- 
+
 - Iterative fast simulator keeping part1 noise semantics and CLI interface by adding NumPy-vectorization and phase mask while keeping Part1's noise model in batches. Circuits apply single or two-qubits gate depolarizing noise across acted qubits and single-qubit depolarizing noise across idle qubits.
 
 Run it from CLI using:
 ```
 python sim_fast.py circuit.txt --shots 10000 --p-gate 0.001 --p-idle 0.0005 --p-readout 0.01 --batch-size 256 --seed 42
 ```
+- Validating `sim.py` versus `fast_sim.py` using `benchmark_part3.py` by benchmarking the scale across qubit counts and shot counts. It logs hardware and runtime environment details via `get_system_info`, tracks peak memory (`MB`), and checks statistical agreement across noiseless and noisy runs. It profiles function-level execution time, benchmarks noiseless statevector runtime with exponential runtime prediction and estimated memory bandwidth across qubit counts, and measures noisy shot throughput (shots/s) at scale. To run it do:
+
+```
+python benchmark_part3.py
+```
+
+The code produces two plots that shows the comparison for number of qubits and shots scaling. The plot for qubit scaling is:
+
+<img src="many_qubits_scaling.png" alt="Idle noise validation plot" width="600" />
