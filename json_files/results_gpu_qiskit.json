@@ -1,0 +1,60 @@
+{
+  "system_info": {
+    "os": "macOS-27.2.1-arm64-arm-64bit",
+    "processor": "arm",
+    "machine": "arm64",
+    "cpu_cores_logical": "8",
+    "python": "3.10.22",
+    "numpy": "2.2.6",
+    "torch": "2.14.1",
+    "backend": "torch_mps",
+    "device": "Apple Silicon MPS",
+    "cpu_brand": "Apple M1",
+    "memory": "8.0 GiB"
+  },
+  "config": {
+    "q_values": [
+      4,
+      6,
+      8,
+      10,
+      12,
+      14
+    ],
+    "depth": 20,
+    "shots": 50000,
+    "tvd_shots": 20000,
+    "gpu_chunk_size": 256,
+    "p_gate": 0.001,
+    "p_idle": 0.001,
+    "p_readout": 0.01
+  },
+  "gpu_many_qubits": {
+    "q_values": [
+      4,
+      6,
+      8,
+      10,
+      12,
+      14
+    ],
+    "gpu_sv_times_s": [
+      0.02470774995163083,
+      0.037192167015746236,
+      0.04883862502174452,
+      0.06295333401067182,
+      0.07590391696430743,
+      0.09276616701390594
+    ]
+  },
+  "gpu_many_shots": {
+    "gpu_sps": 164.18039553400524,
+    "gpu_shots_time_s": 304.5430597080267
+  },
+  "qiskit_aer": {
+    "qiskit_aer_noisy_sps": 1187.9544095678177,
+    "qiskit_aer_noisy_time_s": 42.08915729197906,
+    "tvd_aer_vs_fast": 0.6786500000000041,
+    "tvd_shots": 20000
+  }
+}
