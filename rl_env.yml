@@ -11,3 +11,6 @@ dependencies:
 
   - pip:
     - pytest
+    - torch
+    - qiskit
+    - qiskit-aer
