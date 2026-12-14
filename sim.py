@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-QC Simulator read circuit.txt and spews measurement counts 
-Noises: Gate, Idle, and Readout Noise
+QC Simulation by reading circuit file and returning measurement counts 
+Circuit Noises: Gate, Idle, and Readout
 Puropose: Simplicity and Correctness!
 """
 
@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from typing import Dict, List, Optional, Tuple
 
 
-# implements class decoratorsto generate operation and circuit
+# implements class decorators to generate operation and circuit
 @dataclass(frozen=True)
 class Operation:
     gate: str
@@ -34,7 +34,9 @@ TWO_QUBIT_GATES = {"CNOT", "CX", "CZ", "SWAP"}
 
 
 def parse_circuit(text: str) -> Circuit:
-    """read circuit.txt file and returns time-stepped operations."""
+    """
+    read circuit txt-file and returns time-stepped operations
+    """
     lines = [
         line.strip()
         for line in text.splitlines()
@@ -112,10 +114,8 @@ def parse_circuit(text: str) -> Circuit:
     return Circuit(num_qubits=num_qubits, steps=steps)
 
 
-# Helper function to validate qubit is valid and not busy during the step
-def _validate_qubits(
-    num_qubits: int, qubits: Tuple[int, ...], active_qubits: set[int], line_num: int
-) -> None:
+# Helper function to validate qubit existence and availability during the step
+def _validate_qubits(num_qubits: int, qubits: Tuple[int, ...], active_qubits: set[int], line_num: int) -> None:
     for q in qubits:
         if not (0 <= q < num_qubits):
             raise ValueError(
@@ -127,10 +127,10 @@ def _validate_qubits(
             )
 
 
-def get_single_qubit_matrix(
-    gate: str, angle: Optional[float] = None
-) -> Tuple[Tuple[complex, complex], Tuple[complex, complex]]:
-    """Returns the 2x2 unitary matrix for a single-qubit gate."""
+def get_single_qubit_matrix(gate: str, angle: Optional[float] = None) -> Tuple[Tuple[complex, complex], Tuple[complex, complex]]:
+    """
+    Returns the 2x2 unitary matrix for a single-qubit gate
+    """
     inv_sqrt2 = 1.0 / math.sqrt(2.0)
     if gate == "I":
         return ((1 + 0j, 0j), (0j, 1 + 0j))
@@ -168,7 +168,9 @@ def get_single_qubit_matrix(
 
 class StatevectorSimulator:
     """
+    Python refernce statevector engine
     Big-endian qubit ordering: |q0q1..qn>
+    Supports: unitary gate application, Monte Carlo single and double-qubit depolarizing noise, norm calculation, and cumulative-probability readout sampling
     """
 
     def __init__(self, num_qubits: int):
@@ -177,9 +179,11 @@ class StatevectorSimulator:
         self.state: List[complex] = [0j] * self.dim
         self.state[0] = 1.0 + 0j
 
-    def apply_1q_matrix(
-        self, target: int, mat: Tuple[Tuple[complex, complex], Tuple[complex, complex]]
-    ) -> None:
+    def apply_1q_matrix(self, target: int, mat: Tuple[Tuple[complex, complex], Tuple[complex, complex]]) -> None:
+        '''
+        applies a 2×2 single-qubit unitary matrix to a single target qubit inside statevector 
+        (self.state) of size dim = 2 ** num_qubits
+        '''
         bit = 1 << (self.num_qubits - 1 - target)
         u00, u01 = mat[0]
         u10, u11 = mat[1]

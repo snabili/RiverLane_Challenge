@@ -1,5 +1,41 @@
 # RiverLane Technical Chanllenge:
-This repository is made to upload and document the RiverLane Technical Chanllenge. It is divided in three parts: building a simulator, validating it with a noise, and optimization. The code is written in python.
+This repository is made to upload and document the RiverLane Technical Chanllenge. It is divided in three parts: building a simulator, validating it with a noise, and optimization. The code is written in python
+
+## Clone & Setting Environment:
+To clone this repository to your area:
+```
+git clone https://github.com/snabili/RiverLane_Challenge.git
+```
+
+To setup the proper environment for the first time, create a conda environment using the `rl_env.yml` yaml file, and to buid the environment in one run:
+
+```
+conda env create -f rl_env.yml
+```
+
+For the later use:
+
+```
+conda activate env
+```
+
+## Code Structure:
+```
+├── benchmark_part3.py
+├── brickwork_12_20.txt
+├── circuit_gen.txt
+├── circuit.txt
+├── gen_brickwork.py
+├── idle_noise_validation.png
+├── many_qubits_scaling.png
+├── many_shots_throughput.png
+├── README.md
+├── rl_env.yml
+├── sim_fast.py
+├── sim.py
+├── test_sim.py
+└── validate_idle_noise.py
+```
 
 ## Part1:
 The code `sim.py` is the main part of this section. The Monte Carlo simulator is a python statevector, that reads a txt circuit file, and executes the operation accordingly. The simulation 
