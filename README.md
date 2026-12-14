@@ -29,12 +29,14 @@ conda activate rl_env
 ├── brickwork_12_20.txt
 ├── circuit_gen.txt
 ├── circuit.txt
+├── cpu_gpu_qiskit_complot.py
 ├── gen_brickwork.py
-├── idle_noise_validation.png
-├── many_qubits_scaling.png
-├── many_shots_throughput.png
+├── json_files/
+├── plots/
 ├── README.md
 ├── rl_env.yml
+├── run_cpu_only.py
+├── run_gpu_and_qiskit.py
 ├── sim_fast.py
 ├── sim.py
 ├── test_sim.py

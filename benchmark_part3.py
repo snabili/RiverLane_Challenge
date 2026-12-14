@@ -115,6 +115,7 @@ def verify_equivalence() -> None:
     print(f"Noisy (n=6, D=8, 40k total shots) TVD = {tvd_noisy:.5f}, max |dP(bit=1)| = {max_bit_diff:.5f}")
     assert max_bit_diff < 0.02, f"Marginal bit probabilities diverged unexpectedly: {max_bit_diff}" # 4xsigma statistical sanity check: 0.005*4
 
+
 # measures where CPU time was spent & give stats on 6 highest CPU time consuming functions
 def profile_hotspots() -> None:
     print("\n=== 2. Profiling Hotspots (cProfile) ===")
@@ -213,7 +214,7 @@ def benchmark_many_shots(num_shots: int = 100_000, depth: int = 20) -> Tuple[flo
     circ = parse_circuit(generate_brickwork_circuit(num_qubits=12, depth=depth, seed=505))
 
     # Measure reference on a smaller sample (e.g. 2,000 shots) and scale to estimate 100k time
-    ref_sample_shots = 2000
+    ref_sample_shots = 500
     t0 = time.perf_counter()
     simulate_ref(circ, shots=ref_sample_shots, p_gate=1e-3, p_idle=1e-3, p_readout=1e-2, seed=1)
     dt_ref_sample = time.perf_counter() - t0
@@ -222,7 +223,7 @@ def benchmark_many_shots(num_shots: int = 100_000, depth: int = 20) -> Tuple[flo
 
     # Measure fast simulator on full num_shots
     t0 = time.perf_counter()
-    simulate_fast(circ, shots=num_shots, p_gate=1e-3, p_idle=1e-3, p_readout=1e-2, seed=1)
+    simulate_fast(circ, shots=num_shots, p_gate=1e-3, p_idle=1e-3, p_readout=1e-2, seed=1, batch_size=10)
     dt_fast_full = time.perf_counter() - t0
     fast_sps = num_shots / dt_fast_full
 
@@ -259,7 +260,7 @@ def plot_results(
     plt.grid(True, which="both", alpha=0.3)
     plt.legend()
     plt.tight_layout()
-    plt.savefig("many_qubits_scaling.png", dpi=150)
+    plt.savefig("plots/many_qubits_scaling.png", dpi=150)
 
     # Plot 2: Many shots throughput (shots/sec)
     plt.figure(figsize=(6.5, 4.5))
@@ -272,7 +273,7 @@ def plot_results(
     plt.title("Many-Shots Throughput (n=12, D=20, 100k shots, noisy)")
     plt.grid(True, axis="y", alpha=0.3)
     plt.tight_layout()
-    plt.savefig("many_shots_throughput.png", dpi=150)
+    plt.savefig("plots/many_shots_throughput.png", dpi=150)
     print("\nSaved many_qubits_scaling.png and many_shots_throughput.png")
 
 
