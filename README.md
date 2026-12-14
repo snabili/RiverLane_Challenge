@@ -124,7 +124,7 @@ python cpu_gpu_qiskit_complot.py
 ```
 The comparison plot is shown below:
 
-<img src="comparison_cpu_gpu_qiskit.png" alt="Idle noise validation plot" width="800" />
+<img src="plots/comparison_cpu_gpu_qiskit.png" alt="Idle noise validation plot" width="800" />
 
 The GPU parameters such as `chunck_size` are not optimized and requires furthere invesitigation.
 
