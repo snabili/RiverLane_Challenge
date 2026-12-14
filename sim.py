@@ -170,7 +170,8 @@ class StatevectorSimulator:
     """
     Python refernce statevector engine
     Big-endian qubit ordering: |q0q1..qn>
-    Supports: unitary gate application, Monte Carlo single and double-qubit depolarizing noise, norm calculation, and cumulative-probability readout sampling
+    Supports: 
+        unitary gate application, Monte Carlo single and double-qubit depolarizing noise, norm calculation, and cumulative-probability readout sampling
     """
 
     def __init__(self, num_qubits: int):
@@ -233,6 +234,10 @@ class StatevectorSimulator:
             raise ValueError(f"Unknown operation: {op.gate}")
 
     def apply_1q_depolarizing(self, qubit: int, p: float, rng: random.Random) -> None:
+        '''
+        Monte Carlo sim with Pauli depolarizing channel: 
+            E(ro) = (1 - p)ro + p/3 x (X ro X + Y ro Y + Z ro Z)
+        '''
         if p <= 0.0:
             return
         r = rng.random() # applies MonteCarlo method
@@ -240,9 +245,7 @@ class StatevectorSimulator:
             pauli = ("X", "Y", "Z")[int(r / (p / 3.0)) % 3]
             self.apply_1q_matrix(qubit, get_single_qubit_matrix(pauli))
 
-    def apply_2q_depolarizing(
-        self, q1: int, q2: int, p: float, rng: random.Random
-    ) -> None:
+    def apply_2q_depolarizing(self, q1: int, q2: int, p: float, rng: random.Random) -> None:
         if p <= 0.0:
             return
         r = rng.random()
@@ -260,7 +263,9 @@ class StatevectorSimulator:
         return sum((amp.real * amp.real + amp.imag * amp.imag) for amp in self.state)
 
     def sample_measurement(self, p_readout: float, rng: random.Random) -> str:
-        # Cumulative probability sampling
+        '''
+        Cumulative probability sampling; readout measurement
+        '''
         r = rng.random()
         cumulative = 0.0
         outcome_idx = self.dim - 1
@@ -285,7 +290,10 @@ def run_shot(
     p_readout: float,
     rng: random.Random,
 ) -> Tuple[str, StatevectorSimulator]:
-    """Executes a single noisy trajectory and returns (bitstring, final_simulator)."""
+    """
+    Executes a single noisy trajectory;
+        returns (bitstring, final_simulator)
+    """
     sim = StatevectorSimulator(circuit.num_qubits)
     all_qubits = set(range(circuit.num_qubits))
 
@@ -315,7 +323,10 @@ def simulate(
     p_readout: float = 0.0,
     seed: Optional[int] = None,
 ) -> Dict[str, int]:
-    """Runs the circuit for `shots` trajectories and returns sorted measurement counts."""
+    """
+    Runs the circuit for `shots` trajectories;
+        returns sorted measurement counts
+    """
     for name, val in (("p_gate", p_gate), ("p_idle", p_idle), ("p_readout", p_readout)):
         if not (0.0 <= val <= 1.0):
             raise ValueError(f"{name} must be in [0, 1], got {val}.")
