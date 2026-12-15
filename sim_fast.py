@@ -269,6 +269,8 @@ def simulate_fast(
                         psi_b = _apply_batched_2q_depolarizing(
                             psi_b, n, op.qubits[0], op.qubits[1], p_gate, rng
                         )
+                    else:
+                        raise ValueError(f"Unsupported qubits: {op.qubits}")
                     acted.update(op.qubits)
 
                 for idle_q in all_qubits - acted:
