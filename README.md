@@ -1,4 +1,4 @@
-# RiverLane Technical Chanllenge:
+# RiverLane Technical Challenge:
 This repository contains the Python implementation, validation, and documentation for the Riverlane technical challenge. The work is organized into three stages—simulator, validation, and optimization—with final performance benchmarked against IBM `Qiskit`.
 
 ## General Info:
@@ -95,7 +95,7 @@ python run_cpu_only.py --qubits 4,6,8,10,12,14 --shots 50000 --out-json json_fil
 ```
 
 ### Reference, Fast CPU, and GPU Comparison
-`benchmark_part3_gpu.py` extends validation and scaling benchmarks to GPU execution for larger statevectors and shot counts:
+`benchmark_part3_gpu.py` extends validation and scaling benchmarks to GPU execution for larger statevectors and shot counts. To run use `KMP_DUPLICATE_LIB_OK` to avoid OpenMP runtime conflict between `numpy & pytorch`:
 
 ```
 KMP_DUPLICATE_LIB_OK=TRUE python benchmark_part3_gpu.py --device gpu
@@ -123,11 +123,14 @@ Then generate the combined comparison plot across reference CPU, fast CPU, GPU, 
 python cpu_gpu_qiskit_complot.py
 ```
 
-The comparison plots (`depth=20`) is shown below:
+The comparison plots (`depth=20`) are shown below:
 
-<img src="plots/comparison_cpu_gpu_qiskit.png" alt="Idle noise validation plot" width="800" />
+<img src="plots/comparison_cpu_gpu_qiskit.png" alt="cpu gpu qiskit comparison" width="800" />
 
-**Note:** GPU batching parameters such as chunk_size are unoptimized in the current runs and require further tuning across qubit counts and hardware configurations
+**Notes:**
+- For single-shot statevector scaling, `sim_fast.py` consistently outperforms `sim.py` across qubit counts while Torch GPU has higher baseline overhead at small $n$ but flattens more slowly than CPU scaling as qubits grow. 
+- For noisy shot throughput, Qiskit Aer leads at 1,188 `shots/s`—well ahead of sim_fast.py (187 shots/s) and Torch GPU (164 shots/s)—though the TVD = 0.6787 (title) flags a distribution mismatch that warrants checking noise-model or sampling alignment before treating the throughput comparison as apples-to-apples.
+- GPU batching parameters, e.g., chunk_size, are unoptimized in the current runs and require further tuning across qubit counts and hardware configurations.
 
 ## Future Improvements
 
