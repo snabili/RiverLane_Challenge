@@ -145,8 +145,8 @@ def run_validation():
     ax2.grid(True, alpha=0.3)
 
     plt.tight_layout()
-    plt.savefig("idle_noise_validation.pdf", dpi=150)
-    print("\nSaved plot to idle_noise_validation.pdf")
+    plt.savefig("plots/idle_noise_validation.png", dpi=150)
+    print("\nSaved plot to idle_noise_validation.png")
 
     # tracing time to run and memory to run
     current, peak = tracemalloc.get_traced_memory()
