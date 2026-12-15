@@ -169,7 +169,7 @@ def verify_equivalence() -> None:
     ref_counts = simulate_ref(circ_8, shots=2000, p_gate=0.0, p_idle=0.0, p_readout=0.0, seed=7)
     fast_counts = simulate_fast(circ_8, shots=2000, p_gate=0.0, p_idle=0.0, p_readout=0.0, seed=7)
     tvd_noiseless = total_variation_distance(ref_counts, fast_counts)
-    print(f"Noiseless (n=8, D=10, 2000 shots) TVD = {tvd_noiseless:.5f}")
+    print(f"Noiseless (n=8, D=10, 2000 shots) TVD = {tvd_noiseless:.5f}") # smaller nshots --> higher TVD
 
     circ_6 = parse_circuit(generate_brickwork_circuit(num_qubits=6, depth=8, seed=202))
     shots = 8000
@@ -185,7 +185,7 @@ def verify_equivalence() -> None:
 
     tvd_noisy = total_variation_distance(agg_ref, agg_fast)
     max_bit_diff = max_marginal_bit_diff(agg_ref, agg_fast, 6)
-    print(f"Noisy (n=6, D=8, 40k total shots) TVD = {tvd_noisy:.5f}, max |dP(bit=1)| = {max_bit_diff:.5f}")
+    print(f"Noisy (n=6, D=8, 40k total shots) TVD = {tvd_noisy:.5f}, max |dP(bit=1)| = {max_bit_diff:.5f}") # # higher nshots --> lower TVD
     assert max_bit_diff < 0.02, f"Marginal bit probabilities diverged unexpectedly: {max_bit_diff}"
 
 
