@@ -140,7 +140,7 @@ def run_validation():
     ax2.axhline(0.0, color="gray", linestyle="--", linewidth=1)
     ax2.errorbar(m_values, residuals, yerr=np.ones_like(residuals), fmt="o", color="#1f77b4", capsize=3)
     ax2.set_xlabel("Number of idle time steps ($m$)")
-    ax2.set_ylabel("Pull $(y - f)/\\sigma$")
+    ax2.set_ylabel("Normalized Residual\n $(y - f)/\\sigma$")
     ax2.set_ylim(-3.5, 3.5)
     ax2.grid(True, alpha=0.3)
 

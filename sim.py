@@ -305,6 +305,8 @@ def run_shot(
                 sim.apply_1q_depolarizing(op.qubits[0], p_gate, rng)
             elif len(op.qubits) == 2:
                 sim.apply_2q_depolarizing(op.qubits[0], op.qubits[1], p_gate, rng)
+            else:
+                raise ValueError(f"Unsupported qubits: {op.qubits}")
             acted_qubits.update(op.qubits)
 
         # Idle noise applies to every qubit not acted on in this time step
