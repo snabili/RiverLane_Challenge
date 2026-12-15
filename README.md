@@ -123,7 +123,7 @@ Then generate the combined comparison plot across reference CPU, fast CPU, GPU, 
 python cpu_gpu_qiskit_complot.py
 ```
 
-The comparison plot is shown below:
+The comparison plots (`depth=20`) is shown below:
 
 <img src="plots/comparison_cpu_gpu_qiskit.png" alt="Idle noise validation plot" width="800" />
 
